@@ -1,0 +1,233 @@
+/* ── Imports ── */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;600;800&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #0a0c10;
+  --card:      #0f1318;
+  --border:    #1e2530;
+  --accent:    #00e5ff;
+  --accent2:   #ff3c5a;
+  --accent3:   #ffe600;
+  --text:      #cdd6e0;
+  --dim:       #3a4656;
+  --glow:      0 0 18px rgba(0,229,255,.35);
+  --font-mono: 'Share Tech Mono', monospace;
+  --font-ui:   'Barlow Condensed', sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  font-family: var(--font-ui);
+  overflow: hidden;
+}
+
+/* ── Animated grid background ── */
+.bg-grid {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,229,255,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,229,255,.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  pointer-events: none;
+  animation: gridDrift 30s linear infinite;
+}
+@keyframes gridDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 48px 48px; }
+}
+
+/* ── Card ── */
+.card {
+  position: relative;
+  width: 440px;
+  padding: 48px 44px 40px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--accent);
+  box-shadow:
+    0 0 0 1px rgba(0,229,255,.06),
+    0 32px 80px rgba(0,0,0,.6),
+    inset 0 1px 0 rgba(255,255,255,.03);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  animation: cardIn .5s cubic-bezier(.16,1,.3,1) both;
+}
+@keyframes cardIn {
+  from { opacity:0; transform: translateY(24px); }
+  to   { opacity:1; transform: translateY(0); }
+}
+
+/* corner accents */
+.card::before, .card::after {
+  content: '';
+  position: absolute;
+  width: 12px; height: 12px;
+  border-color: var(--accent);
+  border-style: solid;
+  opacity: .5;
+}
+.card::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+.card::after  { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+
+/* ── Top label ── */
+.label-top {
+  font-family: var(--font-ui);
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: .35em;
+  color: var(--accent);
+  opacity: .7;
+  align-self: flex-start;
+  margin-bottom: -16px;
+}
+
+/* ── Timer display ── */
+.display {
+  font-family: var(--font-mono);
+  font-size: clamp(52px, 11vw, 72px);
+  color: var(--accent);
+  letter-spacing: .08em;
+  text-shadow: var(--glow);
+  position: relative;
+  transition: color .25s;
+  user-select: none;
+}
+
+/* running pulse on display */
+.display.running {
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { text-shadow: 0 0 18px rgba(0,229,255,.35); }
+  50%       { text-shadow: 0 0 36px rgba(0,229,255,.7), 0 0 60px rgba(0,229,255,.2); }
+}
+
+.display.paused { color: var(--accent3); text-shadow: 0 0 18px rgba(255,230,0,.4); }
+.display.reset  { color: var(--text);    text-shadow: none; }
+
+/* ── Status ── */
+.status-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.status-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--dim);
+  transition: background .3s, box-shadow .3s;
+}
+.status-dot.running { background: var(--accent);  box-shadow: 0 0 8px var(--accent); animation: blink 1s step-end infinite; }
+.status-dot.paused  { background: var(--accent3); box-shadow: 0 0 8px var(--accent3); }
+.status-dot.reset   { background: var(--dim); box-shadow: none; }
+@keyframes blink { 50% { opacity: 0; } }
+
+.status-text {
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .22em;
+  color: var(--dim);
+  transition: color .3s;
+}
+.status-text.running { color: var(--accent); }
+.status-text.paused  { color: var(--accent3); }
+.status-text.reset   { color: var(--dim); }
+
+/* ── Controls ── */
+.controls {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+}
+
+.btn {
+  flex: 1;
+  padding: 14px 0;
+  border: 1px solid var(--border);
+  background: transparent;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: .22em;
+  color: var(--text);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: color .2s, border-color .2s, background .2s, transform .1s, box-shadow .2s;
+}
+
+/* ripple layer */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+/* ── Start ── */
+.btn-start { border-color: rgba(0,229,255,.3); }
+.btn-start:hover {
+  color: #000;
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0,229,255,.4);
+  transform: translateY(-2px);
+}
+.btn-start:active { transform: translateY(0); }
+
+/* ── Pause ── */
+.btn-pause { border-color: rgba(255,230,0,.25); }
+.btn-pause:hover {
+  color: #000;
+  background: var(--accent3);
+  border-color: var(--accent3);
+  box-shadow: 0 0 20px rgba(255,230,0,.35);
+  transform: translateY(-2px);
+}
+.btn-pause:active { transform: translateY(0); }
+
+/* ── Reset ── */
+.btn-reset { border-color: rgba(255,60,90,.25); }
+.btn-reset:hover {
+  color: #fff;
+  background: var(--accent2);
+  border-color: var(--accent2);
+  box-shadow: 0 0 20px rgba(255,60,90,.4);
+  transform: translateY(-2px);
+}
+.btn-reset:active { transform: translateY(0); }
+
+/* ── Keyboard shortcuts ── */
+.shortcuts {
+  display: flex;
+  gap: 20px;
+}
+.shortcuts span {
+  font-size: 11px;
+  letter-spacing: .1em;
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+kbd {
+  display: inline-block;
+  padding: 1px 6px;
+  border: 1px solid var(--dim);
+  border-radius: 3px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--dim);
+}

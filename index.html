@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Timer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+
+  <main class="card">
+    <div class="label-top">CHRONOS</div>
+
+    <div class="display" id="display">00:00:00</div>
+
+    <div class="status-wrap">
+      <span class="status-dot" id="statusDot"></span>
+      <span class="status-text" id="statusText">READY</span>
+    </div>
+
+    <div class="controls">
+      <button class="btn btn-start"  id="btnStart"  title="S key">START</button>
+      <button class="btn btn-pause"  id="btnPause"  title="P key">PAUSE</button>
+      <button class="btn btn-reset"  id="btnReset"  title="R key">RESET</button>
+    </div>
+
+    <div class="shortcuts">
+      <span><kbd>S</kbd> Start</span>
+      <span><kbd>P</kbd> Pause</span>
+      <span><kbd>R</kbd> Reset</span>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
