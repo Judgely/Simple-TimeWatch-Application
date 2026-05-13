@@ -98,22 +98,16 @@ body {
   color: var(--accent);
   letter-spacing: .08em;
   text-shadow: var(--glow);
-  position: relative;
   transition: color .25s;
   user-select: none;
 }
-
-/* running pulse on display */
-.display.running {
-  animation: pulse 2s ease-in-out infinite;
-}
+.display.running { animation: pulse 2s ease-in-out infinite; }
 @keyframes pulse {
   0%, 100% { text-shadow: 0 0 18px rgba(0,229,255,.35); }
   50%       { text-shadow: 0 0 36px rgba(0,229,255,.7), 0 0 60px rgba(0,229,255,.2); }
 }
-
-.display.paused { color: var(--accent3); text-shadow: 0 0 18px rgba(255,230,0,.4); }
-.display.reset  { color: var(--text);    text-shadow: none; }
+.display.paused { color: var(--accent3); text-shadow: 0 0 18px rgba(255,230,0,.4); animation: none; }
+.display.reset  { color: var(--text);    text-shadow: none; animation: none; }
 
 /* ── Status ── */
 .status-wrap {
@@ -128,8 +122,8 @@ body {
   transition: background .3s, box-shadow .3s;
 }
 .status-dot.running { background: var(--accent);  box-shadow: 0 0 8px var(--accent); animation: blink 1s step-end infinite; }
-.status-dot.paused  { background: var(--accent3); box-shadow: 0 0 8px var(--accent3); }
-.status-dot.reset   { background: var(--dim); box-shadow: none; }
+.status-dot.paused  { background: var(--accent3); box-shadow: 0 0 8px var(--accent3); animation: none; }
+.status-dot.reset   { background: var(--dim); box-shadow: none; animation: none; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .status-text {
@@ -167,16 +161,6 @@ body {
   transition: color .2s, border-color .2s, background .2s, transform .1s, box-shadow .2s;
 }
 
-/* ripple layer */
-.btn::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity .3s;
-}
-
-/* ── Start ── */
 .btn-start { border-color: rgba(0,229,255,.3); }
 .btn-start:hover {
   color: #000;
@@ -187,7 +171,6 @@ body {
 }
 .btn-start:active { transform: translateY(0); }
 
-/* ── Pause ── */
 .btn-pause { border-color: rgba(255,230,0,.25); }
 .btn-pause:hover {
   color: #000;
@@ -198,7 +181,6 @@ body {
 }
 .btn-pause:active { transform: translateY(0); }
 
-/* ── Reset ── */
 .btn-reset { border-color: rgba(255,60,90,.25); }
 .btn-reset:hover {
   color: #fff;
@@ -230,4 +212,9 @@ kbd {
   font-family: var(--font-mono);
   font-size: 10px;
   color: var(--dim);
+}
+
+/* ── Mobile ── */
+@media (max-width: 480px) {
+  .card { width: 95vw; padding: 36px 24px 30px; }
 }
